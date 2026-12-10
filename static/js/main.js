@@ -6,16 +6,14 @@
   var NS = 'http://www.w3.org/2000/svg';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TEAL = '#1c476b', TEAL_BG = '#e4ecf4', RED = '#c0392b', PASS = '#2e8b3e', TRAJ = '#2f6aa6',
-    EXE = '#c8653a', GRA = '#4e8a3e', IMP = '#1c476b', INK = '#0b0f14', TEXT = '#2b3139', MUT = '#687180', FAINT = '#a3aab4', LINE = '#e6e8ec', LINE2 = '#d5d9df', SOFT = '#f6f7f9';
+    EXE = '#c8653a', GRA = '#4e8a3e', IMP = '#1c476b', INK = '#0b0f14', MUT = '#687180', LINE = '#e6e8ec', LINE2 = '#d5d9df', SOFT = '#f6f7f9';
   var COL = { haiku: '#d97757', luna: '#1f2328', qwen: '#8a4fd6' }, AX = '#8a95a1', LAB = '#5b6b7b';
 
   function el(tag, a, p, txt) { var n = document.createElementNS(NS, tag); for (var k in a) n.setAttribute(k, a[k]); if (txt != null) n.textContent = txt; if (p) p.appendChild(n); return n; }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
-  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function eout(t) { return 1 - Math.pow(1 - t, 3); }
-  function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function onView(n, cb, th) {
     if (!('IntersectionObserver' in window)) { cb(); return; }
@@ -223,42 +221,6 @@
     if (reduce) show(CYC - 1); else { show(0); animLoop(host, function (ms) { show((ms / 1000) % CYC); }); }
   })();
 
-  /* ---------------- request marquee ---------------- */
-  (function () {
-    var host = $('#marquee'); if (!host) return;
-    var A = [
-      ['We need a slow final approach. Plan a docking in which the chaser’s speed relative to the target is at most 15 cm per minute at any range under 18 m.', 'dock', 'range-gated speed', 1],
-      ['Thruster duty cycle: each firing must be followed by at least 24 minutes without another firing. Plan a docking under that limit.', 'dock', 'burn spacing', 1],
-      ['A piece of debris sits 50 m behind the target on the along-track axis; stay at least 8 m from it. Dock, and within 40 m the range must decrease from each node to the next.', 'dock', 'always closing', 1],
-      ['Front-load the maneuvering: at least 80% of all the delta-v must be spent before the halfway point of the trajectory. Finish 10 m behind the target.', 'approach', 'relative budget', 1],
-      ['Dock with the target. Inside 25 m the chaser must remain within 15 degrees of the direction ahead of the target, as seen from the target.', 'dock', 'range-gated cone', 1],
-      ['Pass the target with a keep-out that tightens as confidence in the navigation grows: 50 m at the start, shrinking steadily to 10 m by the end.', 'fly-by', 'shrinking keep-out', 1],
-      ['Move to a point 50 m ahead of the target using at most four burns, without ever coming within 15 m of the target.', 'fly-by', 'keep-out', 0],
-      ['Dock with the target. Closer than 8 m, the relative speed can never be above 10 cm per minute.', 'dock', 'range-gated speed', 1]
-    ];
-    var B = [
-      ['Inspect, then dock. Between 40% and 65% of the trajectory fly one full circumnavigation of the target, 360 degrees in the orbital plane, staying within 40 m of it.', 'dock', 'circumnavigation', 1],
-      ['Dock with the target. Within 18 m of the target, the radial offset from the along-track axis cannot exceed 1.2 m.', 'dock', 'range-gated corridor', 1],
-      ['The target holds an inertial attitude. At the start of the final half orbit its docking port points along the velocity direction. Stay within about 15 degrees of the port axis until contact.', 'dock', 'rotating cone', 1],
-      ['End 50 m ahead of the target. The thruster has to rest for 55 minutes after every firing.', 'fly-by', 'burn spacing', 1],
-      ['Inspect the target: stay within 12 m of it for at least 12 consecutive nodes, at any time you choose, then end 100 m ahead.', 'fly-by', 'dwell', 1],
-      ['Dock with the target. After the 40% point of the trajectory, you may use at most 25% of the total delta-v.', 'dock', 'relative budget', 1],
-      ['Stay on the sunlit side of the target during the third orbit, then end 100 m ahead. The sun lies in the orbital plane, along the velocity direction at the start of that orbit.', 'fly-by', 'rotating half-space', 1],
-      ['Create a new scenario where the chaser spacecraft overtakes the target while staying at least 40 m away from it.', 'fly-by', 'keep-out', 0]
-    ];
-    function row(data) {
-      var r = document.createElement('div'); r.className = 'mrow';
-      data.concat(data).forEach(function (q, i) {
-        var c = document.createElement('div'); c.className = 'req';
-        if (i >= data.length) c.setAttribute('aria-hidden', 'true');
-        c.innerHTML = '<p>' + q[0] + '</p><div><span class="chip">' + q[1] + '</span><span class="chip' + (q[3] ? ' hard' : '') + '">' + q[2] + '</span></div>';
-        r.appendChild(c);
-      });
-      host.appendChild(r);
-    }
-    row(A); row(B);
-  })();
-
   /* ---------------- results data (results_metrics.tex) ---------------- */
   var EX = [
     { id: 'haiku', logo: 'anthropic', name: 'Claude Haiku 5.5', short: 'Haiku', by: 'improver: Claude Sonnet 5.5',
@@ -333,75 +295,6 @@
         onView(host, function () { pl.style.strokeDashoffset = 0; }, .3);
       });
     });
-  })();
-
-  /* ---------------- 4.2 example run: ten rules ---------------- */
-  (function () {
-    var list = $('#rlist'); if (!list) return;
-    var RULES = [
-      'Enforce fuel-share limits in the solver, as a cap from a reference solve.',
-      'Time windows include both of their boundary nodes.',
-      'A solver status other than optimal means unverified, not passed.',
-      'Enforce burn spacing with a fixed schedule of allowed burn nodes.',
-      'For either-or regions, pick one convex branch.',
-      'If the request is ambiguous, model the larger region.',
-      'A restriction “until T” ends at the last node before T.',
-      'Replace bounds that vanish at the target with constant ones.',
-      'Start a range gate where the constrained run enters it.',
-      'Check that a speed cap leaves time to reach the target.'
-    ];
-    var EDIT = { 11: [7, 'Keep a cone exact near the target; skip only the docking node.'], 12: [8, 'Dock at the last node, not earlier; start range gates where the run enters.'] };
-    var VAL = [[0, 70.5, 'initial instructions'], [4, 74.3, 'end of epoch 1'], [8, 94.3, 'end of epoch 2'], [12, 96.2, 'end of epoch 3 (selected)']];
-    var items = RULES.map(function (r, i) {
-      var li = document.createElement('li');
-      li.innerHTML = '<span class="id">r' + (i + 1) + '</span><span class="t"></span><span class="ed">edited</span>';
-      list.appendChild(li); return li;
-    });
-    var sp = $('#vspark'), W = 320, H = 96, L = 4, Rr = 316;
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H }, sp);
-    function sx(s) { return L + s / 12 * (Rr - L); } function sy(v) { return 8 + (100 - v) / 40 * (H - 30); }
-    el('line', { x1: L, x2: Rr, y1: sy(70.5), y2: sy(70.5), stroke: LINE2, 'stroke-dasharray': '3 4' }, svg);
-    el('polyline', { points: VAL.map(function (v) { return sx(v[0]) + ',' + sy(v[1]); }).join(' '), fill: 'none', stroke: LINE2, 'stroke-width': 2 }, svg);
-    var done = el('polyline', { fill: 'none', stroke: COL.haiku, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
-    var pts = VAL.map(function (v, i) {
-      el('text', { x: sx(v[0]), y: H - 2, 'text-anchor': i === 0 ? 'start' : i === 3 ? 'end' : 'middle', 'font-size': 10, fill: LAB }, svg, i ? 'E' + i : 'initial');
-      return el('circle', { cx: sx(v[0]), cy: sy(v[1]), r: 4, fill: '#fff', stroke: LINE2, 'stroke-width': 2 }, svg);
-    });
-    var big = $('#vbig'), when = $('#vwhen'), shown = 70.5, input = $('#step'), ticks = $('#ticks');
-    function set(s) {
-      items.forEach(function (li, i) {
-        li.classList.toggle('empty', s < i + 1);
-        li.classList.toggle('fresh', s === i + 1);
-        var txt = RULES[i], ed = false;
-        for (var k in EDIT) if (s >= +k && EDIT[k][0] === i) { txt = EDIT[k][1]; ed = true; }
-        if (ed && EDIT[s] && EDIT[s][0] === i) li.classList.add('fresh');
-        li.classList.toggle('edited', ed);
-        $('.t', li).textContent = txt;
-      });
-      var ck = VAL.filter(function (v) { return v[0] <= s; }), last = ck[ck.length - 1];
-      done.setAttribute('points', ck.map(function (v) { return sx(v[0]) + ',' + sy(v[1]); }).join(' '));
-      pts.forEach(function (p, i) { var on = i < ck.length; p.setAttribute('fill', on ? COL.haiku : '#fff'); p.setAttribute('stroke', on ? COL.haiku : LINE2); });
-      var from = shown; tween(500, function (t) { shown = lerp(from, last[1], t); big.innerHTML = shown.toFixed(1) + '<small>%</small>'; });
-      when.textContent = s ? 'Step ' + s + ' of 12 · last checkpoint: ' + last[2] : 'Initial instructions, no learned rules';
-      input.style.setProperty('--p', (s / 12 * 100) + '%');
-    }
-    for (var s = 0; s <= 12; s++) {
-      var t = document.createElement('span'); t.style.left = (s / 12 * 100) + '%';
-      if (s % 4 === 0) { t.className = 'ep'; t.innerHTML = s === 0 ? 'start<small>no rules</small>' : 'step ' + s + '<small>end of epoch ' + s / 4 + '</small>'; } else t.textContent = s;
-      ticks.appendChild(t);
-    }
-    input.addEventListener('input', function () { stop(); set(+input.value); });
-    var timer = null, playBtn = $('#play');
-    var ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-    function stop() { if (timer) { clearInterval(timer); timer = null; playBtn.innerHTML = ICON_PLAY; playBtn.setAttribute('aria-label', 'Play'); } }
-    function play() {
-      if (+input.value >= 12) { input.value = 0; set(0); }
-      playBtn.innerHTML = ICON_PAUSE; playBtn.setAttribute('aria-label', 'Pause');
-      timer = setInterval(function () { var v = +input.value + 1; input.value = v; set(v); if (v >= 12) stop(); }, 1100);
-    }
-    playBtn.addEventListener('click', function () { if (timer) stop(); else play(); });
-    if (reduce) { input.value = 12; set(12); } else { input.value = 0; set(0); onView(list, function () { setTimeout(play, 400); }, .4); }
-
   })();
 
   /* ---------------- bars fill in when their panel is on screen ---------------- */
