@@ -4,72 +4,377 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design</title>
-<meta name="description" content="Project page for Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design.">
-<style>
-  :root {
-    --ink: #1d1d1f;
-    --muted: #5f6368;
-    --line: #e3e3e6;
-    --accent: #1f4e8c;
-    --bg: #ffffff;
-    --soft: #f5f6f8;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink: #ececef; --muted: #a2a6ad; --line: #34363b; --accent: #8fb4ec; --bg: #141518; --soft: #1d1f23; }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 "Source Serif 4", "Iowan Old Style", Georgia, serif;
-  }
-  main { max-width: 860px; margin: 0 auto; padding: 72px 24px 56px; text-align: center; }
-  h1 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.2; font-weight: 600; margin: 0 0 28px; letter-spacing: -0.01em; }
-  .authors { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; margin: 0 0 8px; }
-  .authors span { white-space: nowrap; margin: 0 10px; }
-  .authors sup, .affil sup { font-size: 0.7em; color: var(--muted); }
-  .affil { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14.5px; color: var(--muted); margin: 0 0 32px; }
-  .affil span { display: inline-block; margin: 0 10px; }
-  .links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 0 0 48px; }
-  .links span {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14.5px;
-    padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: var(--muted);
-  }
-  .links b { color: var(--ink); font-weight: 600; margin-right: 6px; }
-  .soon { border-top: 1px solid var(--line); padding-top: 36px; text-align: left; }
-  .soon h2 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
-  .soon p { margin: 0 0 14px; }
-  footer { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; color: var(--muted); text-align: center; padding: 0 24px 40px; }
-</style>
+<meta name="description" content="An executor agent designs spacecraft rendezvous trajectories from natural-language requests; a grader checks them, and an improver turns failures into written rules that guide the next designs.">
+<meta property="og:title" content="Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design">
+<meta property="og:description" content="An executor agent designs spacecraft rendezvous trajectories from natural-language requests; a grader checks them, and an improver turns failures into written rules that guide the next designs.">
+<meta property="og:url" content="https://rsi-rpo.github.io/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f14'/%3E%3Ccircle cx='21' cy='16' r='3.5' fill='%2394b8dc'/%3E%3Cpath d='M5 16h10' stroke='%2394b8dc' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='.5 4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css?v=28">
+<link rel="stylesheet" href="static/css/redesign.css?v=40">
+<link rel="stylesheet" href="static/css/hero.css?v=17">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<main>
-  <h1>Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design</h1>
+<a class="skip-link" href="#problem">Skip to content</a>
 
-  <p class="authors">
-    <span>Eleanor Brosius<sup>1</sup></span>
-    <span>Leonardo Liparulo<sup>2</sup></span>
-    <span>Daniele Gammelli<sup>2,1</sup></span>
-    <span>Marco Pavone<sup>1</sup></span>
-  </p>
-  <p class="affil">
-    <span><sup>1</sup>Department of Aeronautics and Astronautics, Stanford University</span>
-    <span><sup>2</sup>Italian Institute of Artificial Intelligence (AI4I)</span>
-  </p>
-
-  <div class="links" aria-label="Resources">
-    <span><b>Paper</b>coming soon</span>
-    <span><b>Code</b>coming soon</span>
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i><span>RSI / Rendezvous</span></a>
+    <div class="navlinks">
+      <a href="#problem">Problem</a>
+      <a href="#method">Method</a>
+      <a href="#setup">Setup</a>
+      <a href="#results">Results</a>
+      <a href="#paper">Paper</a>
+    </div>
   </div>
+</nav>
 
-  <section class="soon">
-    <h2>Coming soon</h2>
-    <p>This page will host the paper, the code, and examples of the trajectories and formulation rules produced by
-    the recursive self-improvement framework, in which an agentic trajectory-design system learns from the verified
-    outcomes of its own design attempts.</p>
-    <p>Materials will be added over the coming weeks.</p>
+<header class="hero hx" id="top">
+  <div class="hx-in">
+    <div class="hx-head">
+      <div class="hx-title"><p class="hx-data"><span>Rendezvous and proximity operations</span><span>880 requests · 80 families</span><span>3 executors · 3 improver variants</span></p>
+      <h1>Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design</h1></div>
+      <div class="hx-meta">
+        <p class="authors">
+      <span>Eleanor Brosius<sup>1*</sup></span>
+      <span>Leonardo Liparulo<sup>2*</sup></span>
+      <span>Daniele Gammelli<sup>2,1</sup></span>
+      <span>Marco Pavone<sup>1</sup></span>
+    </p>
+    <p class="aff"><span><sup>1</sup>Stanford University</span><span><sup>2</sup>Italian Institute of Artificial Intelligence (AI4I)</span></p>
+    <p class="eq">* equal contribution</p>
+        <div class="btns">
+      <span class="btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5Z"/></svg>Paper <small>soon</small></span>
+      <span class="btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Code <small>soon</small></span>
+      <a class="btn solid" href="#paper">BibTeX</a>
+    </div>
+      </div>
+    </div>
+    <figure class="vid-main">
+      <video controls playsinline preload="metadata" poster="static/video/overview.jpg?v=17"><source src="static/video/overview.mp4?v=17" type="video/mp4"></video>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap teaser hx-after">
+  <p class="tldr">An AI agent, the <b class="c-exe">executor</b>, designs rendezvous trajectories from requests in plain English. A <b class="c-gra">grader</b> checks every design, and a second agent, the <b class="c-imp">improver</b>, turns the failures into written rules that guide the executor's next designs.</p>
+  <div class="hx-stats">
+    <div><b><span>9</span>/9</b><span>configurations improved</span><small>three executors × three improver variants</small></div>
+    <div><b><i>38.1%</i> → <span>71.4%</span></b><span>Luna, requests solved</span><small>improvement set, direct updates</small></div>
+    <div><b><i>58.1%</i> → <span>86.7%</span></b><span>Haiku, requests solved</span><small>improvement set, direct updates</small></div>
+  </div>
+  <p class="hx-pill">same executor model&nbsp;&nbsp;·&nbsp;&nbsp;only its instructions change</p>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ 1. Problem ============ -->
+  <section id="problem">
+    <div class="sh rise">
+      <h2><span class="no">01</span>Problem</h2>
+      <div>
+        <p class="lead">An agent is only as good as the instructions an expert wrote for it.</p>
+        <p>Coding agents can translate a rendezvous request written in plain English into a trajectory optimization problem and solve it. Most of their failures originate in the formulation step, which follows a hand-written instruction file, <span class="mono">SKILL.md</span>. When these instructions are incomplete, a domain expert must diagnose the recurring failures and revise them by hand.</p>
+        <p>Because trajectories can be verified automatically against the mission requirements, the agent's own graded attempts can be used to revise its instructions instead: <b>recursive self-improvement</b>.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 2. Method ============ -->
+  <section id="method">
+    <div class="sh rise">
+      <h2><span class="no">02</span>Method</h2>
+      <div>
+        <p class="lead">Three components, repeated in a loop.</p>
+        <p>Only the instructions change; the models, the solver and the grader stay fixed.</p>
+      </div>
+    </div>
+    <div class="comps rise">
+      <div><span class="k exe">Executor</span><p>A coding agent that turns each request into an optimization problem and solves it, following <span class="mono">SKILL.md</span>: an expert workflow plus <span class="term t">learned rules</span>, empty at the start.</p></div>
+      <div><span class="k gra">Grader</span><p>A fixed program that checks each trajectory against hand-verified checks for its request and reports every violation.</p></div>
+      <div><span class="k imp">Improver</span><p>A second language model, larger than the executor in the main configurations, that reads a batch of graded attempts and adds or rewrites one learned rule.</p></div>
+    </div>
+    <div class="panel rise" style="margin-top:28px">
+      <div class="panel-h"><b>The self-improvement loop</b><span>one lap = one batch</span></div>
+      <div class="panel-b">
+        <div class="loop" id="loop-viz"></div>
+      </div>
+    </div>
+
+    <div class="sub rise">
+      <div class="n">2.1</div>
+      <div>
+        <h3>Training and validation</h3>
+        <p>Each training <span class="term">step</span> is one batch of 20 requests: the executor attempts them, the grader checks them, the improver updates the rules. Three passes over the data (<span class="term">epochs</span>) make 12 steps. After each epoch the instructions are saved, and validation picks the best version, the initial one included.</p>
+      </div>
+    </div>
+    <div class="panel rise">
+      <div class="panel-h"><b>Training, selection and testing</b><span>as configured in the experiments</span></div>
+      <div class="panel-b"><div class="timeline" id="timeline"></div></div>
+    </div>
+
+    <div class="sub rise">
+      <div class="n">2.2</div>
+      <div>
+        <h3>Three ways to update the rules</h3>
+      </div>
+    </div>
+<div class="strategy-lab">
+  <div class="strategy-tabs" role="tablist" aria-label="Improver strategy"><button role="tab" id="tab-direct" aria-controls="strategy-panel" aria-selected="true" tabindex="0" data-strategy="direct">Direct</button><button role="tab" id="tab-gated" aria-controls="strategy-panel" aria-selected="false" tabindex="-1" data-strategy="gated">Gated</button><button role="tab" id="tab-memory" aria-controls="strategy-panel" aria-selected="false" tabindex="-1" data-strategy="memory">Memory</button></div>
+  <div id="strategy-panel" role="tabpanel" aria-labelledby="tab-direct" tabindex="0"><div class="strategy-summary"><h4 id="strategy-title">One edit, applied immediately.</h4><p id="strategy-description">The improver reads the current instructions and the graded batch report, then adds or revises one rule.</p></div><div id="strategy-diagram" class="strategy-diagram"></div><p id="strategy-note"></p></div>
+</div>
+  </section>
+
+  <!-- ============ 3. Setup ============ -->
+  <section id="setup">
+    <div class="sh rise">
+      <h2><span class="no">03</span>Experimental setup</h2>
+      <div>
+        <p class="lead">A benchmark of rendezvous requests.</p>
+        <p>Each request specifies a goal, docking with the target or flying past it, and one to three constraint types. A grading specification, written separately and verified by hand, defines the checks for each request; it is used only by the grader and never shown to the executor.</p>
+      </div>
+    </div>
+    <div class="panel rise">
+      <div class="panel-h"><b>Constraint types</b><span>each request combines one to three types</span></div>
+      <div class="ctypes">
+        <div>
+          <span class="ct-h">T01–T09 · standard requirements</span>
+          <p class="ct-d">Expressible through established mathematical forms, applied at the nodes named in the request.</p>
+          <dl>
+            <dt>T01</dt><dd><b>Keep-out zone</b>remain outside a sphere or ellipsoid</dd>
+            <dt>T02</dt><dd><b>Keep-in region</b>remain within a maximum distance of the target</dd>
+            <dt>T03</dt><dd><b>Waypoint</b>pass within a tolerance of a given point</dd>
+            <dt>T04</dt><dd><b>Planar bounds</b>remain on one side of a plane, or within bounds along an axis</dd>
+            <dt>T05</dt><dd><b>Approach cone</b>remain within a cone around a given axis</dd>
+            <dt>T06</dt><dd><b>Speed limit</b>bound the relative speed, or one of its components</dd>
+            <dt>T07</dt><dd><b>Maneuver magnitude</b>bound the size of each maneuver</dd>
+            <dt>T08</dt><dd><b>Delta-v budget</b>bound the total maneuver magnitude over a set of nodes</dd>
+            <dt>T09</dt><dd><b>Thrust schedule</b>no maneuver at the specified nodes</dd>
+          </dl>
+        </div>
+        <div class="ct-hard">
+          <span class="ct-h">T10 · elaborate requirements</span>
+          <p class="ct-d">Cannot be written as a fixed bound at a single node, and therefore demand more from the executor's formulation.</p>
+          <dl>
+            <dt>State-dependent</dt><dd>the bound varies with the state, e.g. a speed limit that tightens as the range decreases</dd>
+            <dt>Range-triggered</dt><dd>a requirement of types T04–T07 enforced only within a given range of the target</dd>
+            <dt>Time-varying</dt><dd>the admissible region moves over time, e.g. an approach cone with a rotating axis</dd>
+            <dt>Whole-trajectory</dt><dd>a requirement coupling many nodes, e.g. a minimum spacing between maneuvers</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel rise" style="margin-top:28px">
+      <div class="panel-h"><b>Training pool and data splits</b><span>training, validation and test requests are disjoint</span></div>
+      <div class="panel-b" style="padding-bottom:6px"><p class="ct-d" style="margin:0 0 10px">The training pool contains 880 requests in 80 families. A family fixes a mission goal and a constraint structure; its 11 members, an original request and ten rewrites, differ in wording and numerical values. Each training run samples one request per family.</p><div class="pool" id="pool"></div></div>
+      <div class="dsplit">
+        <div class="ds-train"><span class="ds-k">Training</span><span class="ds-role">The rules are learned here</span><b>80<small>requests</small></b><p>One request per family, sampled from the pool above.</p></div>
+        <div class="ds-val"><span class="ds-k">Validation</span><span class="ds-role">Picks the version to keep</span><b>35<small>requests</small></b><p>Scores the instructions saved after each epoch; the best version is tested.</p></div>
+        <div class="ds-test"><span class="ds-k">Test</span><span class="ds-role">Only to report results</span>
+          <div class="ds-two"><div><b>35<small>improvement set</small></b><p>Mostly T10. Measures improvement on elaborate requirements.</p></div><div><b>35<small>retention set</small></b><p>Mostly T01–T09. Measures whether standard performance is retained.</p></div></div></div>
+      </div>
+    </div>
+
+    <div class="panel rise" style="margin-top:28px">
+      <div class="panel-h"><b>Models</b><span>9 main configurations and 1 additional configuration, each evaluated 3 times</span></div>
+      <div class="tbl">
+        <table class="t">
+          <thead><tr><th>Executor</th><th>Improver</th><th>Variants</th></tr></thead>
+          <tbody>
+            <tr><td><span class="who"><img src="static/img/anthropic.svg" alt="">Claude Haiku 5.5</span></td><td>Claude Sonnet 5.5</td><td class="dim">gated · direct · memory</td></tr>
+            <tr><td><span class="who"><img src="static/img/openai.svg" alt="">gpt-6-luna</span></td><td>gpt-6.1-sol</td><td class="dim">gated · direct · memory</td></tr>
+            <tr><td><span class="who"><img src="static/img/qwen.svg" alt="">Qwen3.8-27B <span class="dim" style="font-weight:400">open-weight</span></span></td><td>Claude Sonnet 5.5</td><td class="dim">gated · direct · memory</td></tr>
+            <tr class="addl"><td><span class="who"><img src="static/img/qwen.svg" alt="">Qwen3.8-27B</span></td><td>Qwen3.8-27B, the same model</td><td class="dim">direct only · additional configuration that tests the role of improver capability</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. Results ============ -->
+  <section id="results">
+    <div class="sh rise">
+      <h2><span class="no">04</span>Results</h2>
+      <div>
+        <p class="lead">Learned rules carry over to requests never seen in training.</p>
+        <p>On the two test sets, with the version picked on validation.</p>
+      </div>
+    </div>
+
+    <div class="sub rise" style="margin-top:0">
+      <div class="n">4.1</div>
+      <div><h3>Performance on held-out requests</h3></div>
+    </div>
+    <div class="panel rise">
+      <div class="panel-h">
+        <b>Test success rate by executor and improver variant</b>
+        <div class="toggle" id="settoggle" role="tablist">
+          <button class="on" data-set="hard" role="tab">Improvement set</button>
+          <button data-set="easy" role="tab">Retention set</button>
+        </div>
+      </div>
+      <div class="panel-b"><div class="mx" id="mx"></div></div>
+      <div class="legend"><span><i style="background:#c9ced5"></i>initial instructions</span><span><i style="background:var(--haiku)"></i><i style="background:var(--luna)"></i><i style="background:var(--qwen)"></i>learned instructions, one bar per improver variant</span><span><b>bold</b>: best variant per executor</span></div>
+    </div>
+    <p class="cap">Success rate on each test set, as a percentage of 35 requests averaged over three repetitions, with the initial instructions (grey) and with the instructions selected on validation. On the improvement set, success increased in all nine configurations; on the retention set, it remained close to its initial level.</p>
+
+    <div class="sub rise">
+      <div class="n">4.2</div>
+      <div>
+        <h3>Update strategies and training dynamics</h3>
+        <p>The three improver variants of Section 2.2 differ in whether an edit is tested before it is accepted (gated) and whether the improver sees its earlier edits (memory). In 4.1, direct updates performed as well as the other two variants for Haiku and Qwen, and better than both for Luna: neither testing nor memory gave a consistent advantage.</p>
+      </div>
+    </div>
+    <div class="panel rise">
+      <div class="panel-h"><b>Cost of the gate</b><span>executor runs during training · learned rules after the final step</span></div>
+      <div class="panel-b">
+        <p class="ct-d" style="margin:0 0 14px">Before accepting an edit, the gated variant runs the executor on a probe of up to 16 earlier training requests, once with the current instructions and once with each of the two candidate edits. These probe runs roughly triple the executor runs of training, while the gate rejected most proposals and left fewer learned rules.</p>
+        <div class="cards" style="margin:0">
+          <div class="grp"><h4><img src="static/img/anthropic.svg" alt="">Haiku</h4>
+            <div class="vrow"><span>runs, gated</span><div class="bar"><i data-w="81.1" style="background:var(--haiku)"></i></div><b>650</b></div>
+            <div class="vrow"><span>runs, direct</span><div class="bar"><i data-w="30" style="background:var(--haiku-2)"></i></div><b>240</b></div>
+            <p class="gate-n">learned rules: <b>4</b> gated · <b>10</b> direct</p></div>
+          <div class="grp" style="margin:0;padding-top:6px;border:0"><h4><img src="static/img/openai.svg" alt="">Luna</h4>
+            <div class="vrow"><span>runs, gated</span><div class="bar"><i data-w="100" style="background:var(--luna)"></i></div><b>801</b></div>
+            <div class="vrow"><span>runs, direct</span><div class="bar"><i data-w="30" style="background:var(--luna-2)"></i></div><b>240</b></div>
+            <p class="gate-n">learned rules: <b>5</b> gated · <b>9</b> direct</p></div>
+          <div class="grp" style="margin:0;padding-top:6px;border:0"><h4><img src="static/img/qwen.svg" alt="">Qwen</h4>
+            <div class="vrow"><span>runs, gated</span><div class="bar"><i data-w="94.6" style="background:var(--qwen)"></i></div><b>758</b></div>
+            <div class="vrow"><span>runs, direct</span><div class="bar"><i data-w="30" style="background:var(--qwen-2)"></i></div><b>240</b></div>
+            <p class="gate-n">learned rules: <b>4</b> gated · <b>8</b> direct</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Executor runs over the twelve training steps, including the probe runs of the gated variant. Direct training always takes 240 runs: twelve steps of 20 requests. Solid bars: gated; hatched bars: direct. Learned rules: number of rules in the instructions after the final step.</p>
+
+    <div class="panel rise" style="margin-top:28px">
+      <div class="panel-h"><b>Validation success by epoch</b><span>one panel per improver variant</span></div>
+      <div class="vals" id="vals"></div>
+      <div class="legend"><span><i style="background:var(--haiku)"></i>Haiku</span><span><i style="background:var(--luna)"></i>Luna</span><span><i style="background:var(--qwen)"></i>Qwen</span><span>ring: checkpoint selected for testing</span></div>
+    </div>
+    <p class="cap">Validation success rate (%) of the instructions saved after each epoch, mean of three repetitions; "initial" is the hand-written instruction file. Every configuration exceeded its initial score after the first epoch, and the final checkpoint was selected in seven of nine. For Haiku and Luna, all three variants still improved between the second and third epochs, which suggests that further training could yield additional gains. For Qwen with memory, two edits in the third epoch reduced validation success to its initial level, so an earlier checkpoint was kept.</p>
+
+
+    <div class="sub rise">
+      <div class="n">4.3</div>
+      <div>
+        <h3>Robustness to training-request variation</h3>
+        <p>To verify that the learned rules do not depend on the exact wording of the training requests, direct training was repeated on a second sample in which every training request is <b>reworded</b> and has new numerical values. Success on the improvement set increased for all three executors.</p>
+      </div>
+    </div>
+    <div class="panel rise">
+      <div class="panel-h"><b>Improvement set, direct updates</b><span>trained on original vs reworded requests</span></div>
+      <div class="panel-b">
+        <div class="cards" style="margin:0">
+          <div class="grp"><h4><img src="static/img/anthropic.svg" alt="">Haiku</h4>
+            <div class="vrow"><span>initial</span><div class="bar"><i data-w="58.1" style="background:#c9ced5"></i></div><b>58.1</b></div>
+            <div class="vrow"><span>trained on original</span><div class="bar"><i data-w="86.7" style="background:var(--haiku)"></i></div><b>86.7</b></div>
+            <div class="vrow"><span>trained on reworded</span><div class="bar"><i data-w="81.0" style="background:var(--haiku-2)"></i></div><b>81.0</b></div></div>
+          <div class="grp" style="margin:0;padding-top:6px;border:0"><h4><img src="static/img/openai.svg" alt="">Luna</h4>
+            <div class="vrow"><span>initial</span><div class="bar"><i data-w="38.1" style="background:#c9ced5"></i></div><b>38.1</b></div>
+            <div class="vrow"><span>trained on original</span><div class="bar"><i data-w="71.4" style="background:var(--luna)"></i></div><b>71.4</b></div>
+            <div class="vrow"><span>trained on reworded</span><div class="bar"><i data-w="61.0" style="background:var(--luna-2)"></i></div><b>61.0</b></div></div>
+          <div class="grp" style="margin:0;padding-top:6px;border:0"><h4><img src="static/img/qwen.svg" alt="">Qwen</h4>
+            <div class="vrow"><span>initial</span><div class="bar"><i data-w="53.3" style="background:#c9ced5"></i></div><b>53.3</b></div>
+            <div class="vrow"><span>trained on original</span><div class="bar"><i data-w="67.6" style="background:var(--qwen)"></i></div><b>67.6</b></div>
+            <div class="vrow"><span>trained on reworded</span><div class="bar"><i data-w="80.0" style="background:var(--qwen-2)"></i></div><b>80.0</b></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Improvement-set success rate (%), mean of three repetitions. Grey: initial instructions; solid: instructions learned from the original training requests; hatched: instructions learned from the reworded requests.</p>
+
+    <div class="sub rise">
+      <div class="n">4.4</div>
+      <div>
+        <h3>Model capability and computational cost</h3>
+        <p>In the main configurations the improver is a larger model than the executor. Each trained executor is therefore compared with its improver model used directly as the executor, with the initial instructions. The additional configuration, in which Qwen also serves as its own improver, shows how much the capability of the improver matters.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="panel card rise">
+        <div class="panel-h"><b>Smaller executors catch up</b></div>
+        <div class="panel-b">
+          <p>After direct training, Haiku exceeded Sonnet, and Luna came close to Sol.</p>
+          <div class="vrow"><span><img src="static/img/anthropic.svg" alt="">Haiku, learned rules</span><div class="bar"><i data-w="86.7" style="background:var(--haiku)"></i></div><b>86.7</b></div>
+          <div class="vrow"><span><img src="static/img/anthropic.svg" alt="">Sonnet, initial instructions</span><div class="bar"><i data-w="76.2" style="background:#c9ced5"></i></div><b>76.2</b></div>
+          <div class="vrow"><span><img src="static/img/openai.svg" alt="">Luna, learned rules</span><div class="bar"><i data-w="71.4" style="background:var(--luna)"></i></div><b>71.4</b></div>
+          <div class="vrow"><span><img src="static/img/openai.svg" alt="">Sol, initial instructions</span><div class="bar"><i data-w="73.3" style="background:#c9ced5"></i></div><b>73.3</b></div>
+        </div>
+      </div>
+      <div class="panel card rise">
+        <div class="panel-h"><b>The improver must be capable</b></div>
+        <div class="panel-b">
+          <p>With Sonnet as improver, Qwen improved. With Qwen as its own improver (hatched), it fell below its initial level.</p>
+          <div class="vrow"><span><img src="static/img/qwen.svg" alt="">improver: Sonnet</span><div class="bar"><i data-w="67.6" style="background:var(--qwen)"></i></div><b>67.6</b></div>
+          <div class="vrow"><span><img src="static/img/qwen.svg" alt="">initial instructions</span><div class="bar"><i data-w="53.3" style="background:#c9ced5"></i></div><b>53.3</b></div>
+          <div class="vrow"><span><img src="static/img/qwen.svg" alt="">improver: Qwen (same model)</span><div class="bar"><i data-w="36.2" style="background:var(--qwen-2)"></i></div><b class="neg">36.2</b></div>
+        </div>
+      </div>
+      <div class="panel card rise">
+        <div class="panel-h"><b>…and it costs little</b></div>
+        <div class="panel-b">
+          <p>All tokens of a direct training run, split between the two models:</p>
+          <div class="tok"><span><img src="static/img/anthropic.svg" alt="">Haiku trained by Sonnet</span>
+            <div class="bar stack"><i data-w="97.8" class="ex" style="background:var(--haiku-2)"></i><i data-w="2.2" class="im"></i></div>
+            <small><em class="ex" style="background:var(--haiku-2)"></em>executor 97.8% · <em class="im"></em><b>improver 2.2%</b></small></div>
+          <div class="tok"><span><img src="static/img/openai.svg" alt="">Luna trained by Sol</span>
+            <div class="bar stack"><i data-w="96.8" class="ex" style="background:var(--luna-2)"></i><i data-w="3.2" class="im"></i></div>
+            <small><em class="ex" style="background:var(--luna-2)"></em>executor 96.8% · <em class="im"></em><b>improver 3.2%</b></small></div>
+          <p class="tok-n">The improver's whole share equals running about 12 test requests with Sonnet, or 8 with Sol. After training it is no longer needed.</p>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Left and middle: improvement-set success rate (%), mean of three repetitions; grey bars use the initial instructions. Right: tokens without cache reads over direct training; the improver share is shown in dark blue. After training, the executor operates without the improver.</p>
+  </section>
+
+  <!-- ============ 5. Paper ============ -->
+  <section id="paper">
+    <div class="sh rise">
+      <h2><span class="no">05</span>Conclusion</h2>
+      <div>
+        <p class="lead">Design tools that learn from their own evaluated experience.</p>
+        <p class="concl">Failures become readable rules, and the executor improves on unseen requests while keeping what it already did well.</p>
+      </div>
+    </div>
+    <div class="paper-grid rise">
+      <div class="panel">
+        <div class="panel-h"><b>Abstract</b></div>
+        <div class="panel-b abs">
+          <p>Agentic artificial intelligence (AI) offers a promising pathway to automating complex engineering workflows by translating high-level requirements into executable computational models. Its effectiveness, however, often depends on human-curated workflows and rules that encode substantial domain expertise. This paper casts the automated acquisition of such expertise for spacecraft mission design as recursive self-improvement (RSI) of agentic AI systems.</p>
+          <p>We introduce a framework that converts evaluated design experience into reusable formulation knowledge by checking generated trajectories against mission requirements and distilling failures into concise rules that guide subsequent designs. Evaluation on rendezvous requests spanning geometric, operational, and maneuver constraints shows an increase of up to 87.5% in the number of held-out requests with more elaborate requirements solved, while largely preserving performance on requests with standard requirements. Ablation studies examine the effects of model capability, rule acceptance and memory mechanisms, and training-request variation, alongside the computational cost of improvement.</p>
+          <p>These results highlight the potential of RSI to automate the refinement of domain knowledge within agentic AI systems, advancing spacecraft trajectory design tools that improve through accumulated mission-design experience.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><b>Citation</b><button type="button" class="copy" id="copybib">Copy BibTeX</button></div>
+        <div class="panel-b bib">
+<pre id="bibtext"><span class="k">@misc</span>{brosius2026recursive,
+  title  = {Recursive Self-Improvement of Agentic Systems for
+            Spacecraft Rendezvous Trajectory Design},
+  author = {Brosius, Eleanor and Liparulo, Leonardo and
+            Gammelli, Daniele and Pavone, Marco},
+  year   = {2026},
+  url    = {https://rsi-rpo.github.io/}
+}</pre>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
-<footer>&copy; 2026 The authors</footer>
+
+<footer>
+  <div class="wrap"><span>Supported by the IT4LIA AI Factory.</span><span>© 2026 The authors</span></div>
+</footer>
+
+<script src="static/js/hero.js?v=14"></script>
+<script src="static/js/main.js?v=36"></script>
+<script src="static/js/redesign.js?v=27"></script>
 </body>
 </html>
