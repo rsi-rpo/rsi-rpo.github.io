@@ -18,6 +18,16 @@
 .hx .authors sup, .hx .aff sup{ color: var(--mut); font-weight: 400; }
 .hx .aff{ margin: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; font: 400 14px/1.5 var(--rv); color: var(--mut); }
 .hx .eq{ margin: -6px 0 0; text-align: left; font: 400 13px/1.5 var(--rv); color: var(--mut); }
+/* logos: right column beside authors on wide screens, own row on narrow ones */
+.hx-meta{ display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; row-gap: 8px; align-items: start; }
+.hx-meta > *{ grid-column: 1; }
+.hx-logos{ grid-column: 2; grid-row: 1 / span 5; align-self: center; display: flex; align-items: center; margin: 0; }
+.hx-logos img{ display: block; width: auto; filter: brightness(0); opacity: .85; }
+.hx-logos img + img{ margin-left: 26px; padding-left: 26px; border-left: 1px solid #d5dae0; }
+.hx-logos .lg-su{ height: 30px; }
+.hx-logos .lg-ai4i{ height: 27px; }
+footer .fund{ display: inline-flex; align-items: center; gap: 12px; }
+footer .fund img{ height: 34px; width: auto; filter: brightness(0); opacity: .7; }
 .hx .btns{ margin-top: 10px; justify-content: flex-start; gap: 8px; }
 .hx .btn{ height: 38px; padding: 0 16px; border-radius: 8px; font: 600 14px/1 var(--rv); border: 1px solid var(--ink); background: var(--ink); color: #fff; }
 .hx .btn svg{ width: 14px; height: 14px; }
@@ -44,6 +54,10 @@
   .hx-head{ grid-template-columns: minmax(0, 1fr); gap: 20px; }
 
   .hx-stats{ grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; }
+  .hx-meta{ grid-template-columns: minmax(0, 1fr); }
+  .hx-logos{ grid-column: 1; grid-row: auto; align-self: start; margin: 16px 0 12px; }
+  .hx-logos .lg-su{ height: 26px; } .hx-logos .lg-ai4i{ height: 23px; }
+  .hx-logos img + img{ margin-left: 22px; padding-left: 22px; }
 }
 @media (max-width: 600px) {
   .hx h1{ font-size: 28px; }
