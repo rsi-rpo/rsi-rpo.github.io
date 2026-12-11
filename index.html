@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="static/css/style.css?v=29">
-<link rel="stylesheet" href="static/css/redesign.css?v=41">
+<link rel="stylesheet" href="static/css/redesign.css?v=42">
 <link rel="stylesheet" href="static/css/hero.css?v=23">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -57,7 +57,7 @@
       </div>
     </div>
     <figure class="vid-main">
-      <video controls playsinline preload="metadata" poster="static/video/overview.jpg?v=17"><source src="static/video/overview.mp4?v=17" type="video/mp4"></video>
+      <video controls playsinline preload="metadata" poster="static/video/overview.jpg?v=18"><source src="static/video/overview.mp4?v=18" type="video/mp4"></video>
     </figure>
   </div>
 </header>
@@ -101,7 +101,7 @@
       <div><span class="k imp">Improver</span><p>A second language model, larger than the executor in the main configurations, that reads a batch of graded attempts and adds or rewrites one learned rule.</p></div>
     </div>
     <div class="panel rise" style="margin-top:28px">
-      <div class="panel-h"><b>The self-improvement loop</b><span>one lap = one batch</span></div>
+      <div class="panel-h"><b>The self-improvement loop</b></div>
       <div class="panel-b">
         <div class="loop" id="loop-viz"></div>
       </div>
@@ -115,7 +115,7 @@
       </div>
     </div>
     <div class="panel rise">
-      <div class="panel-h"><b>Training, selection and testing</b><span>as configured in the experiments</span></div>
+      <div class="panel-h"><b>Training, selection and testing</b></div>
       <div class="panel-b"><div class="timeline" id="timeline"></div></div>
     </div>
 
@@ -127,7 +127,7 @@
     </div>
 <div class="strategy-lab">
   <div class="strategy-tabs" role="tablist" aria-label="Improver strategy"><button role="tab" id="tab-direct" aria-controls="strategy-panel" aria-selected="true" tabindex="0" data-strategy="direct">Direct</button><button role="tab" id="tab-gated" aria-controls="strategy-panel" aria-selected="false" tabindex="-1" data-strategy="gated">Gated</button><button role="tab" id="tab-memory" aria-controls="strategy-panel" aria-selected="false" tabindex="-1" data-strategy="memory">Memory</button></div>
-  <div id="strategy-panel" role="tabpanel" aria-labelledby="tab-direct" tabindex="0"><div class="strategy-summary"><h4 id="strategy-title">One edit, applied immediately.</h4><p id="strategy-description">The improver reads the current instructions and the graded batch report, then adds or revises one rule.</p></div><div id="strategy-diagram" class="strategy-diagram"></div><p id="strategy-note"></p></div>
+  <div id="strategy-panel" role="tabpanel" aria-labelledby="tab-direct" tabindex="0"><div class="strategy-summary"><h4 id="strategy-title">One edit, applied immediately.</h4><p id="strategy-description">The improver reads the current instructions and the graded batch report, then adds or revises one rule.</p></div><div id="strategy-diagram" class="strategy-diagram"></div></div>
 </div>
   </section>
 
@@ -141,7 +141,7 @@
       </div>
     </div>
     <div class="panel rise">
-      <div class="panel-h"><b>Constraint types</b><span>each request combines one to three types</span></div>
+      <div class="panel-h"><b>Constraint types</b></div>
       <div class="ctypes">
         <div>
           <span class="ct-h">T01–T09: standard requirements</span>
@@ -172,8 +172,8 @@
     </div>
 
     <div class="panel rise" style="margin-top:28px">
-      <div class="panel-h"><b>Training pool and data splits</b><span>training, validation and test requests are disjoint</span></div>
-      <div class="panel-b" style="padding-bottom:6px"><p class="ct-d" style="margin:0 0 10px">The training pool contains 880 requests in 80 families. A family fixes a mission goal and a constraint structure; its 11 members, an original request and ten rewrites, differ in wording and numerical values. Each training run samples one request per family.</p><div class="pool" id="pool"></div></div>
+      <div class="panel-h"><b>Training pool and data splits</b></div>
+      <div class="panel-b" style="padding-bottom:6px"><p class="ct-d" style="margin:0 0 10px">The training pool contains 880 requests in 80 families. A family fixes a mission goal and a constraint structure; its 11 members, an original request and ten rewrites, differ in wording and numerical values. Each training run samples one request per family. Training, validation and test requests are disjoint.</p><div class="pool" id="pool"></div></div>
       <div class="dsplit">
         <div class="ds-train"><span class="ds-k">Training</span><span class="ds-role">The rules are learned here</span><b>80<small>requests</small></b><p>One request per family, sampled from the pool above.</p></div>
         <div class="ds-val"><span class="ds-k">Validation</span><span class="ds-role">Picks the version to keep</span><b>35<small>requests</small></b><p>Scores the instructions saved after each epoch; the best version is tested.</p></div>
@@ -183,7 +183,7 @@
     </div>
 
     <div class="panel rise" style="margin-top:28px">
-      <div class="panel-h"><b>Models</b><span>9 main configurations and 1 additional configuration, each evaluated 3 times</span></div>
+      <div class="panel-h"><b>Models</b></div>
       <div class="tbl">
         <table class="t">
           <thead><tr><th>Executor</th><th>Improver</th><th>Variants</th></tr></thead>
@@ -233,7 +233,7 @@
       </div>
     </div>
     <div class="panel rise">
-      <div class="panel-h"><b>Cost of the gate</b><span>executor runs during training and learned rules after the final step</span></div>
+      <div class="panel-h"><b>Cost of the gate</b></div>
       <div class="panel-b">
         <p class="ct-d" style="margin:0 0 14px">Before accepting an edit, the gated variant runs the executor on a probe of up to 16 earlier training requests, once with the current instructions and once with each of the two candidate edits. These probe runs roughly triple the executor runs of training, while the gate rejected most proposals and left fewer learned rules.</p>
         <div class="cards" style="margin:0">
@@ -255,7 +255,7 @@
     <p class="cap">Executor runs over the twelve training steps, including the probe runs of the gated variant. Direct training always takes 240 runs: twelve steps of 20 requests. Solid bars: gated; hatched bars: direct. Learned rules: number of rules in the instructions after the final step.</p>
 
     <div class="panel rise" style="margin-top:28px">
-      <div class="panel-h"><b>Validation success by epoch</b><span>one panel per improver variant</span></div>
+      <div class="panel-h"><b>Validation success by epoch</b></div>
       <div class="vals" id="vals"></div>
       <div class="legend"><span><i style="background:var(--haiku)"></i>Haiku</span><span><i style="background:var(--luna)"></i>Luna</span><span><i style="background:var(--qwen)"></i>Qwen</span><span>ring: checkpoint selected for testing</span></div>
     </div>
@@ -270,7 +270,7 @@
       </div>
     </div>
     <div class="panel rise">
-      <div class="panel-h"><b>Improvement set, direct updates</b><span>trained on original vs reworded requests</span></div>
+      <div class="panel-h"><b>Improvement set, direct updates</b></div>
       <div class="panel-b">
         <div class="cards" style="margin:0">
           <div class="grp"><h4><img src="static/img/anthropic.svg" alt="">Haiku</h4>
@@ -373,6 +373,6 @@
   <div class="wrap"><span class="fund"><img src="static/img/it4lia.svg" alt="IT4LIA AI Factory">Supported by the IT4LIA AI Factory.</span><span>© 2026 The authors</span></div>
 </footer>
 <script src="static/js/main.js?v=38"></script>
-<script src="static/js/redesign.js?v=27"></script>
+<script src="static/js/redesign.js?v=28"></script>
 </body>
 </html>
