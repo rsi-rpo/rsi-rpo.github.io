@@ -91,7 +91,7 @@
     el('rect', { x: C.x - 84, y: C.y - 74, width: 168, height: 150, rx: 8, fill: SOFT, stroke: LINE }, svg);
     el('text', { x: C.x, y: C.y - 50, 'text-anchor': 'middle', 'font-size': 12, fill: INK, 'font-family': 'Share Tech Mono, monospace', 'font-weight': 500 }, svg, 'SKILL.md');
     el('rect', { x: C.x - 62, y: C.y - 36, width: 124, height: 18, rx: 3, fill: '#e6e9ed' }, svg);
-    el('text', { x: C.x, y: C.y - 23.5, 'text-anchor': 'middle', 'font-size': 11.5, fill: MUT }, svg, 'workflow · fixed');
+    el('text', { x: C.x, y: C.y - 23.5, 'text-anchor': 'middle', 'font-size': 11.5, fill: MUT }, svg, 'fixed workflow');
     var bars = [];
     for (var i = 0; i < 10; i++) bars.push(el('rect', { x: C.x - 62, y: C.y - 8 + i * 7.4, width: 124, height: 4, rx: 2, fill: '#e3e6ea' }, svg));
     var count = el('text', { x: C.x, y: C.y + 104, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: TEAL }, svg, '0 learned rules');
@@ -182,14 +182,14 @@
     }
     // validation bar
     el('rect', { x: 10, y: 172, width: 862, height: 38, rx: 10, fill: '#fff', stroke: INK, 'stroke-width': 1.2 }, svg);
-    el('text', { x: 441, y: 196, 'text-anchor': 'middle', 'font-size': 12, fill: INK }, svg, 'validation set · 35 requests × 3 → keep the best of σ0…σ3');
+    el('text', { x: 441, y: 196, 'text-anchor': 'middle', 'font-size': 12, fill: INK }, svg, 'validation set: 35 requests × 3, keep the best of σ0–σ3');
     el('path', { d: 'M872,191 H894', stroke: INK, 'stroke-width': 1.4 }, svg);
     el('path', { d: 'M888,185 l8,6 l-8,6', fill: 'none', stroke: INK, 'stroke-width': 1.4 }, svg);
     var testBox = el('rect', { x: 900, y: 154, width: 138, height: 74, rx: 10, fill: '#eef1f4', stroke: INK }, svg);
     el('text', { x: 969, y: 182, 'text-anchor': 'middle', 'font-size': 11.5, fill: INK }, svg, 'test, × 3');
     el('text', { x: 969, y: 199, 'text-anchor': 'middle', 'font-size': 11.5, fill: INK }, svg, 'improvement set');
     el('text', { x: 969, y: 214, 'text-anchor': 'middle', 'font-size': 11.5, fill: INK }, svg, 'retention set');
-    el('text', { x: 10, y: 250, 'font-size': 11.5, fill: MUT }, svg, 'requests reshuffled into new batches at the start of every epoch · validation scores: example run, Haiku with direct updates');
+    el('text', { x: 10, y: 250, 'font-size': 11.5, fill: MUT }, svg, 'Requests are reshuffled into new batches at the start of every epoch. Validation scores from an example run (Haiku, direct updates).');
     // animation: steps run one by one; after each epoch the checkpoint is scored on validation; the best one goes to test
     var SC = [70.5, 74.3, 94.3, 96.2], ST = .6, GAP = 1.2, CYC = 15.5;
     function aStep(i) { return 1.0 + i * ST + Math.floor(i / 4) * GAP; }

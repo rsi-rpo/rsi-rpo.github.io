@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="static/css/style.css?v=29">
 <link rel="stylesheet" href="static/css/redesign.css?v=41">
-<link rel="stylesheet" href="static/css/hero.css?v=18">
+<link rel="stylesheet" href="static/css/hero.css?v=19">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -37,8 +37,8 @@
 <header class="hero hx" id="top">
   <div class="hx-in">
     <div class="hx-head">
-      <div class="hx-title"><p class="hx-data"><span>Rendezvous and proximity operations</span><span>880 requests · 80 families</span><span>3 executors · 3 improver variants</span></p>
-      <h1>Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design</h1></div>
+      <div class="hx-title"><h1>Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design</h1>
+      <p class="hx-claim"><b>An agentic system that discovers its own design rules.</b> It learns from the trajectories it gets wrong and writes down the rules that a domain expert would otherwise have to write by hand.</p></div>
       <div class="hx-meta">
         <p class="authors">
       <span>Eleanor Brosius<sup>1*</sup></span>
@@ -68,7 +68,6 @@
     <div><b><i>38.1%</i> → <span>71.4%</span></b><span>Luna, requests solved</span><small>improvement set, direct updates</small></div>
     <div><b><i>58.1%</i> → <span>86.7%</span></b><span>Haiku, requests solved</span><small>improvement set, direct updates</small></div>
   </div>
-  <p class="hx-pill">same executor model&nbsp;&nbsp;·&nbsp;&nbsp;only its instructions change</p>
 </div>
 
 <main class="wrap">
@@ -78,7 +77,7 @@
     <div class="sh rise">
       <h2><span class="no">01</span>Problem</h2>
       <div>
-        <p class="lead">An agent is only as good as the instructions an expert wrote for it.</p>
+        <p class="lead">Coding agents rely on instructions written by experts.</p>
         <p>Coding agents can translate a rendezvous request written in plain English into a trajectory optimization problem and solve it. Most of their failures originate in the formulation step, which follows a hand-written instruction file, <span class="mono">SKILL.md</span>. When these instructions are incomplete, a domain expert must diagnose the recurring failures and revise them by hand.</p>
         <p>Because trajectories can be verified automatically against the mission requirements, the agent's own graded attempts can be used to revise its instructions instead: <b>recursive self-improvement</b>.</p>
       </div>
@@ -91,7 +90,7 @@
     <div class="sh rise">
       <h2><span class="no">02</span>Method</h2>
       <div>
-        <p class="lead">Three components, repeated in a loop.</p>
+        <p class="lead">Three components run in a loop.</p>
         <p>Only the instructions change; the models, the solver and the grader stay fixed.</p>
       </div>
     </div>
@@ -144,7 +143,7 @@
       <div class="panel-h"><b>Constraint types</b><span>each request combines one to three types</span></div>
       <div class="ctypes">
         <div>
-          <span class="ct-h">T01–T09 · standard requirements</span>
+          <span class="ct-h">T01–T09: standard requirements</span>
           <p class="ct-d">Expressible through established mathematical forms, applied at the nodes named in the request.</p>
           <dl>
             <dt>T01</dt><dd><b>Keep-out zone</b>remain outside a sphere or ellipsoid</dd>
@@ -159,7 +158,7 @@
           </dl>
         </div>
         <div class="ct-hard">
-          <span class="ct-h">T10 · elaborate requirements</span>
+          <span class="ct-h">T10: elaborate requirements</span>
           <p class="ct-d">Cannot be written as a fixed bound at a single node, and therefore demand more from the executor's formulation.</p>
           <dl>
             <dt>State-dependent</dt><dd>the bound varies with the state, e.g. a speed limit that tightens as the range decreases</dd>
@@ -188,10 +187,10 @@
         <table class="t">
           <thead><tr><th>Executor</th><th>Improver</th><th>Variants</th></tr></thead>
           <tbody>
-            <tr><td><span class="who"><img src="static/img/anthropic.svg" alt="">Claude Haiku 5.5</span></td><td>Claude Sonnet 5.5</td><td class="dim">gated · direct · memory</td></tr>
-            <tr><td><span class="who"><img src="static/img/openai.svg" alt="">gpt-6-luna</span></td><td>gpt-6.1-sol</td><td class="dim">gated · direct · memory</td></tr>
-            <tr><td><span class="who"><img src="static/img/qwen.svg" alt="">Qwen3.8-27B <span class="dim" style="font-weight:400">open-weight</span></span></td><td>Claude Sonnet 5.5</td><td class="dim">gated · direct · memory</td></tr>
-            <tr class="addl"><td><span class="who"><img src="static/img/qwen.svg" alt="">Qwen3.8-27B</span></td><td>Qwen3.8-27B, the same model</td><td class="dim">direct only · additional configuration that tests the role of improver capability</td></tr>
+            <tr><td><span class="who"><img src="static/img/anthropic.svg" alt="">Claude Haiku 5.5</span></td><td>Claude Sonnet 5.5</td><td class="dim">gated, direct, memory</td></tr>
+            <tr><td><span class="who"><img src="static/img/openai.svg" alt="">gpt-6-luna</span></td><td>gpt-6.1-sol</td><td class="dim">gated, direct, memory</td></tr>
+            <tr><td><span class="who"><img src="static/img/qwen.svg" alt="">Qwen3.8-27B <span class="dim" style="font-weight:400">open-weight</span></span></td><td>Claude Sonnet 5.5</td><td class="dim">gated, direct, memory</td></tr>
+            <tr class="addl"><td><span class="who"><img src="static/img/qwen.svg" alt="">Qwen3.8-27B</span></td><td>Qwen3.8-27B, the same model</td><td class="dim">direct only; additional configuration that tests the role of improver capability</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,22 +232,22 @@
       </div>
     </div>
     <div class="panel rise">
-      <div class="panel-h"><b>Cost of the gate</b><span>executor runs during training · learned rules after the final step</span></div>
+      <div class="panel-h"><b>Cost of the gate</b><span>executor runs during training and learned rules after the final step</span></div>
       <div class="panel-b">
         <p class="ct-d" style="margin:0 0 14px">Before accepting an edit, the gated variant runs the executor on a probe of up to 16 earlier training requests, once with the current instructions and once with each of the two candidate edits. These probe runs roughly triple the executor runs of training, while the gate rejected most proposals and left fewer learned rules.</p>
         <div class="cards" style="margin:0">
           <div class="grp"><h4><img src="static/img/anthropic.svg" alt="">Haiku</h4>
             <div class="vrow"><span>runs, gated</span><div class="bar"><i data-w="81.1" style="background:var(--haiku)"></i></div><b>650</b></div>
             <div class="vrow"><span>runs, direct</span><div class="bar"><i data-w="30" style="background:var(--haiku-2)"></i></div><b>240</b></div>
-            <p class="gate-n">learned rules: <b>4</b> gated · <b>10</b> direct</p></div>
+            <p class="gate-n">learned rules: <b>4</b> gated, <b>10</b> direct</p></div>
           <div class="grp" style="margin:0;padding-top:6px;border:0"><h4><img src="static/img/openai.svg" alt="">Luna</h4>
             <div class="vrow"><span>runs, gated</span><div class="bar"><i data-w="100" style="background:var(--luna)"></i></div><b>801</b></div>
             <div class="vrow"><span>runs, direct</span><div class="bar"><i data-w="30" style="background:var(--luna-2)"></i></div><b>240</b></div>
-            <p class="gate-n">learned rules: <b>5</b> gated · <b>9</b> direct</p></div>
+            <p class="gate-n">learned rules: <b>5</b> gated, <b>9</b> direct</p></div>
           <div class="grp" style="margin:0;padding-top:6px;border:0"><h4><img src="static/img/qwen.svg" alt="">Qwen</h4>
             <div class="vrow"><span>runs, gated</span><div class="bar"><i data-w="94.6" style="background:var(--qwen)"></i></div><b>758</b></div>
             <div class="vrow"><span>runs, direct</span><div class="bar"><i data-w="30" style="background:var(--qwen-2)"></i></div><b>240</b></div>
-            <p class="gate-n">learned rules: <b>4</b> gated · <b>8</b> direct</p></div>
+            <p class="gate-n">learned rules: <b>4</b> gated, <b>8</b> direct</p></div>
         </div>
       </div>
     </div>
@@ -318,15 +317,15 @@
         </div>
       </div>
       <div class="panel card rise">
-        <div class="panel-h"><b>…and it costs little</b></div>
+        <div class="panel-h"><b>Training costs little</b></div>
         <div class="panel-b">
           <p>All tokens of a direct training run, split between the two models:</p>
           <div class="tok"><span><img src="static/img/anthropic.svg" alt="">Haiku trained by Sonnet</span>
             <div class="bar stack"><i data-w="97.8" class="ex" style="background:var(--haiku-2)"></i><i data-w="2.2" class="im"></i></div>
-            <small><em class="ex" style="background:var(--haiku-2)"></em>executor 97.8% · <em class="im"></em><b>improver 2.2%</b></small></div>
+            <small><em class="ex" style="background:var(--haiku-2)"></em>executor 97.8%&ensp;&ensp;<em class="im"></em><b>improver 2.2%</b></small></div>
           <div class="tok"><span><img src="static/img/openai.svg" alt="">Luna trained by Sol</span>
             <div class="bar stack"><i data-w="96.8" class="ex" style="background:var(--luna-2)"></i><i data-w="3.2" class="im"></i></div>
-            <small><em class="ex" style="background:var(--luna-2)"></em>executor 96.8% · <em class="im"></em><b>improver 3.2%</b></small></div>
+            <small><em class="ex" style="background:var(--luna-2)"></em>executor 96.8%&ensp;&ensp;<em class="im"></em><b>improver 3.2%</b></small></div>
           <p class="tok-n">The improver's whole share equals running about 12 test requests with Sonnet, or 8 with Sol. After training it is no longer needed.</p>
         </div>
       </div>
@@ -372,7 +371,7 @@
 <footer>
   <div class="wrap"><span>Supported by the IT4LIA AI Factory.</span><span>© 2026 The authors</span></div>
 </footer>
-<script src="static/js/main.js?v=37"></script>
+<script src="static/js/main.js?v=38"></script>
 <script src="static/js/redesign.js?v=27"></script>
 </body>
 </html>

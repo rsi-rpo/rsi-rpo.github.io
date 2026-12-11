@@ -9,8 +9,8 @@
 .hero.hx::before{ display: none; }
 .hx-in{ max-width: 1240px; margin: 0 auto; padding: 92px max(4vw, 16px) 0; }
 .hx-head{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; padding-bottom: 28px; border-bottom: 1px solid #e3e6ea; }
-.hx-data{ display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 22px; font: 400 14px/1.4 "Share Tech Mono", Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
-.hx-data span:first-child{ color: #c8653a; }
+.hx-claim{ max-width: 860px; margin: 18px 0 0; font: 400 21px/1.5 var(--rv); color: #3a424b; text-wrap: pretty; }
+.hx-claim b{ font-weight: 600; color: #1c476b; }
 .hx h1{ margin: 0; max-width: 1040px; font: 600 clamp(30px, 3.3vw, 46px)/1.08 var(--rv); letter-spacing: -.02em; color: var(--ink); text-align: left; text-wrap: balance; }
 .hx-meta{ display: flex; flex-direction: column; gap: 8px; }
 .hx .authors{ margin: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 2px 22px; font: 600 17px/1.45 var(--rv); color: var(--ink); }
@@ -37,7 +37,6 @@
 .hx-stats b i{ font-style: normal; color: #8a8a8a; }
 .hx-stats > div > span{ display: block; margin-top: 12px; font: 600 15.5px/1.4 var(--rv); color: #1a1a1a; }
 .hx-stats small{ display: block; margin-top: 4px; font: 400 13.5px/1.5 var(--rv); color: #6e6e6e; }
-.hx-pill{ width: max-content; max-width: 100%; margin: 40px 0 0; padding: 9px 22px; border-radius: 999px; background: #fff4d1; font: 600 14.5px/1.4 var(--rv); color: #6d5410; }
 .hx-after .numbers{ display: none; }
 
 @media (max-width: 900px) {
@@ -50,6 +49,7 @@
   .hx h1{ font-size: 28px; }
 
   .hx-after .tldr{ font-size: 18px; padding-top: 48px; }
+  .hx-claim{ font-size: 18px; }
 }
 
 /* aerospace type: condensed numerals, mono data labels */
